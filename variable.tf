@@ -65,7 +65,7 @@ variable "nat_tags"{
     default = {}
 }
 #-----------------------------------------------------
-variable "vpc_peering_requeried"{
+variable "is_peering_required"{
     default = false
     type = bool
 }

@@ -7,8 +7,8 @@ data "aws_vpc" "default"{
 }
 
 
-data "aws_route_table" "main" {
-  vpc_id = "vpc-12345678"
+data "aws_route_table" "default" {
+  vpc_id = data.aws_vpc.default.id
   filter {
     name   = "association.main"
     values = ["true"]

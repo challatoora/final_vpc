@@ -99,7 +99,7 @@ resource "aws_route_table" "database" {
   )
 }
 
-#assocaition with public
+#assign internet gateway to public
 resource "aws_route" "public" {
   route_table_id            = aws_route_table.public.id
   destination_cidr_block    = "0.0.0.0/0"
@@ -135,32 +135,32 @@ resource "aws_nat_gateway" "main" {
   depends_on = [aws_internet_gateway.main]
 }
 
-#assocaition with private
+#assign nat gateway to  private
 resource "aws_route" "private" {
   route_table_id            = aws_route_table.private.id
   destination_cidr_block    = "0.0.0.0/0"
   nat_gateway_id = aws_nat_gateway.main.id
 }
 
-#assocaition with database
+#assign nat gateway to database
 resource "aws_route" "database" {
   route_table_id            = aws_route_table.database.id
   destination_cidr_block    = "0.0.0.0/0"
   nat_gateway_id = aws_nat_gateway.main.id
 } 
-
+#assosiation public subnets to pubic routetable
 resource "aws_route_table_association" "public" {
   count = length(var.public_subnet_cidr)
   subnet_id      = aws_subnet.public_subnet[count.index].id
   route_table_id = aws_route_table.public.id
 }
-
+#assosiation private subnets to private routetable
 resource "aws_route_table_association" "private" {
   count = length(var.private_subnet_cidr)
   subnet_id      = aws_subnet.private_subnet[count.index].id
   route_table_id = aws_route_table.private.id
 }
-
+#assosiation database subnets to database routetable
 resource "aws_route_table_association" "database" {
   count = length(var.database_subnet_cidr)
   subnet_id      = aws_subnet.database_subnet[count.index].id
